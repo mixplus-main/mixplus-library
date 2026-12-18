@@ -3,7 +3,7 @@ package com.mixplus.library.mysql;
 
 
 
-import com.mixplus.library.util.StringUtil;
+import com.mixplus.library.utils.StringUtils;
 
 import java.sql.*;
 import java.util.*;
@@ -38,7 +38,7 @@ public class MySQL {
     }
 
     public void createDatabase(String name) {
-        if (!StringUtil.isValidIdentifier(name)) {
+        if (!StringUtils.isValidIdentifier(name)) {
             throw new IllegalArgumentException(
                     "Invalid database name: " + database
             );
@@ -151,7 +151,7 @@ public class MySQL {
     }
 
     public void createTable(String tableName, TableElement... elements) {
-        if (!StringUtil.isValidIdentifier(tableName)) {
+        if (!StringUtils.isValidIdentifier(tableName)) {
             throw new IllegalArgumentException(
                     "Invalid table name: " + tableName
             );
@@ -179,7 +179,7 @@ public class MySQL {
             throw new IllegalArgumentException("Table name cannot be null or empty");
         }
 
-        if (!StringUtil.isValidIdentifier(tableName)) {
+        if (!StringUtils.isValidIdentifier(tableName)) {
             throw new IllegalArgumentException("Invalid table name: " + tableName);
         }
 
@@ -187,7 +187,7 @@ public class MySQL {
             throw new IllegalArgumentException("Values cannot be null or empty");
         }
         for (String column : values.keySet()) {
-            if (!StringUtil.isValidIdentifier(column)) {
+            if (!StringUtils.isValidIdentifier(column)) {
                 throw new IllegalArgumentException(
                         "Invalid column name: " + column
                 );
@@ -221,7 +221,7 @@ public class MySQL {
             Map<String, Object> values,
             Where where
     ) {
-        if (!StringUtil.isValidIdentifier(tableName)) {
+        if (!StringUtils.isValidIdentifier(tableName)) {
             throw new RuntimeException("Invalid table name: " + tableName);
         }
 
@@ -232,7 +232,7 @@ public class MySQL {
         }
 
         for (String column : values.keySet()) {
-            if (!StringUtil.isValidIdentifier(column)) {
+            if (!StringUtils.isValidIdentifier(column)) {
                 throw new IllegalArgumentException(
                         "Invalid column name: " + column
                 );
@@ -277,7 +277,7 @@ public class MySQL {
             TableElement element,
             Where where
     ) {
-        if (!StringUtil.isValidIdentifier(tableName)) {
+        if (!StringUtils.isValidIdentifier(tableName)) {
             throw new RuntimeException("Invalid table name: " + tableName);
         }
 
@@ -314,7 +314,7 @@ public class MySQL {
             String tableName,
             Where where
     ) {
-        if (!StringUtil.isValidIdentifier(tableName)) {
+        if (!StringUtils.isValidIdentifier(tableName)) {
             throw new IllegalArgumentException(
                     "Invalid table name: " + tableName
             );
@@ -344,7 +344,7 @@ public class MySQL {
     }
 
     public List<Map<String, Object>> select(String tableName) {
-        if (!StringUtil.isValidIdentifier(tableName)) {
+        if (!StringUtils.isValidIdentifier(tableName)) {
             throw new IllegalArgumentException(
                     "Invalid table name: " + tableName
             );
@@ -360,7 +360,7 @@ public class MySQL {
     }
 
     public List<Map<String, Object>> select(String tableName, Where where) {
-        if (!StringUtil.isValidIdentifier(tableName)) {
+        if (!StringUtils.isValidIdentifier(tableName)) {
             throw new IllegalArgumentException(
                     "Invalid table name: " + tableName
             );
@@ -381,7 +381,7 @@ public class MySQL {
             int limit,
             int offset
     ) {
-        if (!StringUtil.isValidIdentifier(tableName)) {
+        if (!StringUtils.isValidIdentifier(tableName)) {
             throw new IllegalArgumentException(
                     "Invalid table name: " + tableName
             );
@@ -413,7 +413,7 @@ public class MySQL {
             Where where,
             int limit
     ) {
-        if (!StringUtil.isValidIdentifier(tableName)) {
+        if (!StringUtils.isValidIdentifier(tableName)) {
             throw new IllegalArgumentException(
                     "Invalid table name: " + tableName
             );
@@ -444,7 +444,7 @@ public class MySQL {
             int limit,
             int offset
     ) {
-        if (!StringUtil.isValidIdentifier(tableName)) {
+        if (!StringUtils.isValidIdentifier(tableName)) {
             throw new IllegalArgumentException(
                     "Invalid table name: " + tableName
             );
@@ -473,7 +473,7 @@ public class MySQL {
             String tableName,
             int limit
     ) {
-        if (!StringUtil.isValidIdentifier(tableName)) {
+        if (!StringUtils.isValidIdentifier(tableName)) {
             throw new IllegalArgumentException(
                     "Invalid table name: " + tableName
             );
@@ -613,7 +613,7 @@ public class MySQL {
             throw new IllegalArgumentException("Values cannot be null or empty");
         }
 
-        if (!StringUtil.isValidIdentifier(tableName)) {
+        if (!StringUtils.isValidIdentifier(tableName)) {
             throw new IllegalArgumentException(
                     "Invalid table name: " + tableName
             );

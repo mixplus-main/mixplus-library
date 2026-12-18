@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.mixplus.library"
-version = "1.18.39-SNAPSHOT"
+version = "1.19.39-SNAPSHOT"
 
 publishing {
     repositories {
@@ -36,8 +36,10 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
 
-    implementation("com.mysql:mysql-connector-j:9.4.0")
     implementation("org.slf4j:slf4j-api:2.0.17")
+
+    implementation("com.mysql:mysql-connector-j:26.10.0")
+
 
     compileOnly("com.google.code.gson:gson:2.13.2")
 

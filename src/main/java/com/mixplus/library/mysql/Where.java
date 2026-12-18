@@ -1,6 +1,6 @@
 package com.mixplus.library.mysql;
 
-import com.mixplus.library.util.StringUtil;
+import com.mixplus.library.utils.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,7 +10,7 @@ public class Where implements TableElement {
     private final List<Object> parameters = new ArrayList<>();
 
     private Where(String column) {
-        if (!StringUtil.isValidIdentifier(column)) {
+        if (!StringUtils.isValidIdentifier(column)) {
             throw new IllegalArgumentException(
                     "Invalid column name: " + column
             );
@@ -83,7 +83,7 @@ public class Where implements TableElement {
     }
 
     private void validateColumn(String column) {
-        if (!StringUtil.isValidIdentifier(column)) {
+        if (!StringUtils.isValidIdentifier(column)) {
             throw new IllegalArgumentException(
                     "Invalid column name: " + column
             );

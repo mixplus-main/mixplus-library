@@ -1,12 +1,14 @@
-package com.mixplus.library.util;
+package com.mixplus.library.utils;
 
 import java.security.SecureRandom;
 import java.util.UUID;
 
-public class StringUtil {
+public class StringUtils {
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final String CHARACTERS =
             "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+    public static final StringFilter filter = new StringFilter();
 
 
     public static boolean isValidIdentifier(String value) {
@@ -33,4 +35,6 @@ public class StringUtil {
 
         return code.toString();
     }
+
+
 }

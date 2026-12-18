@@ -1,6 +1,6 @@
 package com.mixplus.library.mysql;
 
-import com.mixplus.library.util.StringUtil;
+import com.mixplus.library.utils.StringUtils;
 
 public class ForeignKey implements TableElement {
     private final String column;
@@ -12,19 +12,19 @@ public class ForeignKey implements TableElement {
             String referenceTable,
             String referenceColumn
     ) {
-        if (!StringUtil.isValidIdentifier(column)) {
+        if (!StringUtils.isValidIdentifier(column)) {
             throw new IllegalArgumentException(
                     "Invalid column name: " + column
             );
         }
 
-        if (!StringUtil.isValidIdentifier(referenceTable)) {
+        if (!StringUtils.isValidIdentifier(referenceTable)) {
             throw new IllegalArgumentException(
                     "Invalid table name: " + referenceTable
             );
         }
 
-        if (!StringUtil.isValidIdentifier(referenceColumn)) {
+        if (!StringUtils.isValidIdentifier(referenceColumn)) {
             throw new IllegalArgumentException(
                     "Invalid column name: " + referenceColumn
             );

@@ -1,6 +1,6 @@
 package com.mixplus.library.mysql;
 
-import com.mixplus.library.util.StringUtil;
+import com.mixplus.library.utils.StringUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,7 +10,7 @@ public class Increment implements TableElement{
     private final List<Object> parameters = new ArrayList<>();
 
     private Increment(String column) {
-        if (!StringUtil.isValidIdentifier(column)) {
+        if (!StringUtils.isValidIdentifier(column)) {
             throw new IllegalArgumentException(
                     "Invalid column name: " + column
             );

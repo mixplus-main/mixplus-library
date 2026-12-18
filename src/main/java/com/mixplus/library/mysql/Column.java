@@ -1,6 +1,6 @@
 package com.mixplus.library.mysql;
 
-import com.mixplus.library.util.StringUtil;
+import com.mixplus.library.utils.StringUtils;
 
 
 public class Column implements TableElement {
@@ -14,7 +14,7 @@ public class Column implements TableElement {
     private Object defaultValue;
 
     private Column(String name, String type) {
-        if (!StringUtil.isValidIdentifier(name)) {
+        if (!StringUtils.isValidIdentifier(name)) {
             throw new IllegalArgumentException("Invalid column name: " + name);
         }
 
