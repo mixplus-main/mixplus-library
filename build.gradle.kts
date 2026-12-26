@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.mixplus.library"
-version = "1.19.39-SNAPSHOT"
+version = "1.21.40-SNAPSHOT"
 
 publishing {
     repositories {
