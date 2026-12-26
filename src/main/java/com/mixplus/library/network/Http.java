@@ -1,6 +1,7 @@
 package com.mixplus.library.network;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
 
 import java.io.IOException;
@@ -14,7 +15,7 @@ import java.util.Map;
 
 
 public class Http {
-    private static  final Gson gson = new Gson();
+    private static final Gson gson = new Gson();
     private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
 
@@ -34,6 +35,29 @@ public class Http {
         return get(uri, timeout, Map.of());
     }
 
+    public static Response request(
+            URI uri,
+            String method,
+            Duration timeout,
+            String body,
+            Map<String, String> header
+    ) throws IOException, InterruptedException {
+        HttpRequest.Builder builder = HttpRequest.newBuilder()
+                .uri(uri)
+                .timeout(timeout);
+
+        builder.header("Content-Type", "application/json");
+        header.forEach(builder::header);
+
+        HttpRequest request = builder
+                .method(method, HttpRequest.BodyPublishers.ofString(body))
+                .build();
+
+        return send(request);
+
+    }
+
+
     public static Response get(
             URI uri,
             Duration timeout,
@@ -52,10 +76,11 @@ public class Http {
         return send(request);
     }
 
+
     public static Response put(
             URI uri,
             Duration timeout,
-            Map<String, Object> data
+            Object data
     ) throws IOException, InterruptedException {
 
         return put(uri, timeout, data, Map.of());
@@ -64,41 +89,22 @@ public class Http {
     public static Response put(
             URI uri,
             Duration timeout,
-            Map<String, Object> data,
+            Object data,
             Map<String, String> header
     ) throws IOException, InterruptedException {
-
-        HttpRequest.Builder builder = HttpRequest.newBuilder()
-                .uri(uri)
-                .timeout(timeout)
-                .header("Content-Type", "application/json")
-                .PUT(HttpRequest.BodyPublishers.ofString(gson.toJson(data)));
-
-        header.forEach(builder::header);
-
-        return send(builder.build());
+        return request(uri, "PUT", timeout, gson.toJson(data), header);
     }
+
 
     public static Response patch(
             URI uri,
             Duration timeout,
-            Map<String, Object> data,
+            Object data,
             Map<String, String> header
     ) throws IOException, InterruptedException {
-
-        HttpRequest.Builder builder = HttpRequest.newBuilder()
-                .uri(uri)
-                .timeout(timeout)
-                .header("Content-Type", "application/json")
-                .method(
-                        "PATCH",
-                        HttpRequest.BodyPublishers.ofString(gson.toJson(data))
-                );
-
-        header.forEach(builder::header);
-
-        return send(builder.build());
+        return request(uri, "PATCH", timeout, gson.toJson(data), header);
     }
+
 
     public static Response delete(
             URI uri,
@@ -123,10 +129,11 @@ public class Http {
         return send(builder.DELETE().build());
     }
 
+
     public static Response post(
             URI uri,
             Duration timeout,
-            Map<String, Object> data
+            Object data
     ) throws IOException, InterruptedException {
 
         return post(uri, timeout, data, Map.of());
@@ -135,21 +142,10 @@ public class Http {
     public static Response post(
             URI uri,
             Duration timeout,
-            Map<String, Object> data,
+            Object data,
             Map<String, String> header
     ) throws IOException, InterruptedException {
-
-        HttpRequest.Builder builder = HttpRequest.newBuilder()
-                .uri(uri)
-                .timeout(timeout)
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(gson.toJson(data)));
-
-        header.forEach(builder::header);
-
-        HttpRequest request = builder.build();
-
-        return send(request);
+        return request(uri, "POST", timeout, gson.toJson(data), header);
     }
 
     public static Response send(
@@ -162,18 +158,27 @@ public class Http {
                         HttpResponse.BodyHandlers.ofString()
                 );
 
+        Map<String, Object> body = Map.of();
+        try {
+            if (!response.body().isBlank()) {
+                Map<String, Object> parsed = gson.fromJson(
+                        response.body(),
+                        new TypeToken<Map<String, Object>>() {}.getType()
+                );
 
-        Map<String, Object> body = response.body().isBlank()
-                ? Map.of()
-                : gson.fromJson(
-                response.body(),
-                new TypeToken<Map<String, Object>>() {}.getType()
-        );
+                if (parsed != null) {
+                    body = parsed;
+                }
+            }
+        } catch (JsonParseException ignored) {
+
+        }
 
 
         return new Response(
                 response.statusCode(),
-                body
+                body,
+                response.body()
         );
     }
 }
